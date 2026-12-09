@@ -113,6 +113,8 @@ Es el repo de Learney: backend Go, app Flutter, landing y la herramienta `pipeli
 ### Carpeta de corridas: `~/projects/learney/content-audit-corridas/`
 Está fuera de git y **contiene exámenes**: no se le muestra a quien construye jueces.
 
+**Desde el 9/12/2026 las corridas viejas están en Drive**, empaquetadas, y en el disco quedan sólo las que se usan. Las de la tabla se traen con `.claude/skills/archivo-en-drive/traer.sh corridas <nombre>`; el índice y el procedimiento están en la skill `archivo-en-drive` y en `content-audit-corridas/LEEME.md`. Las corridas nuevas se siguen creando acá.
+
 | Subcarpeta | Qué es |
 |---|---|
 | `2026-10-01-examen-jueces` | examen y registros de traducción, miniteoría y otros |
