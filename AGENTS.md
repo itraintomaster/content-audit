@@ -41,3 +41,10 @@ ContentAudit es un proyecto Java 17, Maven multimódulo, organizado con límites
 - Identificar cada ejercicio y mostrar su frase, resultado esperado, resultado obtenido y motivos de ambos; separar naturalidad de calidad didáctica cuando corresponda.
 - Explicitar la fuente de lo esperado. Una revisión editorial del asistente es una referencia de comparación, no una verdad humana certificada ni una medición de precisión.
 - Informar también cuando no hay discrepancias. Si no existe una referencia esperada, indicarlo primero; no inventarla ni construirla a partir de la salida del juez.
+
+## Corridas, datos archivados y backups: están en Drive
+
+- Las corridas viejas de `~/projects/learney/content-audit-corridas/`, `.content-audit/_archivo-2026-09-29`, `.content-audit/backups` y los backups viejos de `~/projects/learney/mongo-buckups/` se sacaron del disco el 9/12/2026. No están perdidos: están empaquetados en Google Drive, en `Mi unidad/proyectos/ITTM/content-audit-archivo` (en la Mac: `~/Library/CloudStorage/GoogleDrive-josecullen8@gmail.com/Mi unidad/proyectos/ITTM/content-audit-archivo`).
+- Si una carpeta que un documento nombra no existe, buscarla en el `INDICE.md` de esa carpeta y traerla con `.claude/skills/archivo-en-drive/traer.sh <grupo> <nombre>`. El procedimiento completo, también para archivar más, está en `.claude/skills/archivo-en-drive/SKILL.md`.
+- Las corridas nuevas se siguen creando en `content-audit-corridas/`.
+- Las corridas contienen exámenes: quien construye o recalibra un juez no las lee, tampoco en el archivo.
