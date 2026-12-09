@@ -7,16 +7,22 @@ INDICE.tsv lo escribe archivar.sh (una fila por paquete). INDICE.md es lo que le
 agente: qué hay, de cuándo, cuánto pesa, dónde estaba, y qué tiene adentro en el primer nivel.
 """
 import collections
+import glob
 import os
 import subprocess
 import sys
 
-ARCHIVO = os.environ.get(
-    "CONTENT_AUDIT_ARCHIVO",
-    os.path.expanduser(
-        "~/Library/CloudStorage/GoogleDrive-josecullen8@gmail.com/Mi unidad/proyectos/ITTM/content-audit-archivo"
-    ),
-)
+def _archivo():
+    """La carpeta de Drive lleva el nombre de la cuenta: se busca en vez de escribirla."""
+    if os.environ.get("CONTENT_AUDIT_ARCHIVO"):
+        return os.environ["CONTENT_AUDIT_ARCHIVO"]
+    montajes = sorted(glob.glob(os.path.expanduser("~/Library/CloudStorage/GoogleDrive-*/Mi unidad/proyectos/ITTM")))
+    if not montajes:
+        sys.exit("no encuentro Google Drive montado; definí CONTENT_AUDIT_ARCHIVO")
+    return os.path.join(montajes[0], "content-audit-archivo")
+
+
+ARCHIVO = _archivo()
 TITULOS = {
     "corridas": "Corridas (estaban en `~/projects/learney/content-audit-corridas/`)",
     "content-audit": "Datos de content-audit (estaban en `content-audit/.content-audit/`)",

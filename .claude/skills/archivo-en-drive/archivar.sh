@@ -10,7 +10,9 @@
 #   <nombre>.lista.txt.zst   la lista de archivos que tiene adentro (para buscar sin bajar el paquete)
 set -euo pipefail
 
-ARCHIVO="${CONTENT_AUDIT_ARCHIVO:-$HOME/Library/CloudStorage/GoogleDrive-josecullen8@gmail.com/Mi unidad/proyectos/ITTM/content-audit-archivo}"
+# La carpeta de Drive lleva el nombre de la cuenta; se busca en vez de escribirla.
+ARCHIVO="${CONTENT_AUDIT_ARCHIVO:-$(ls -d "$HOME"/Library/CloudStorage/GoogleDrive-*/"Mi unidad"/proyectos/ITTM 2>/dev/null | head -1)/content-audit-archivo}"
+[ -d "$(dirname "$ARCHIVO")" ] || { echo "no encuentro Google Drive montado; definí CONTENT_AUDIT_ARCHIVO" >&2; exit 4; }
 ORIGEN="${1:?falta la carpeta de origen}"
 GRUPO="${2:?falta el grupo: corridas | content-audit | mongo-backups}"
 NOMBRE="${3:-$(basename "$ORIGEN")}"
