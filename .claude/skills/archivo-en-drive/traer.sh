@@ -8,7 +8,9 @@
 # Drive baja el paquete solo al leerlo; con los grandes puede tardar unos minutos.
 set -euo pipefail
 
-ARCHIVO="${CONTENT_AUDIT_ARCHIVO:-$HOME/Library/CloudStorage/GoogleDrive-josecullen8@gmail.com/Mi unidad/proyectos/ITTM/content-audit-archivo}"
+# La carpeta de Drive lleva el nombre de la cuenta; se busca en vez de escribirla.
+ARCHIVO="${CONTENT_AUDIT_ARCHIVO:-$(ls -d "$HOME"/Library/CloudStorage/GoogleDrive-*/"Mi unidad"/proyectos/ITTM 2>/dev/null | head -1)/content-audit-archivo}"
+[ -d "$(dirname "$ARCHIVO")" ] || { echo "no encuentro Google Drive montado; definí CONTENT_AUDIT_ARCHIVO" >&2; exit 4; }
 GRUPO="${1:?falta el grupo}"; NOMBRE="${2:?falta el nombre}"
 PAQUETE="$ARCHIVO/$GRUPO/$NOMBRE.tar.zst"
 [ -f "$PAQUETE" ] || { echo "no está en el archivo: $GRUPO/$NOMBRE (mirá INDICE.md)" >&2; exit 2; }

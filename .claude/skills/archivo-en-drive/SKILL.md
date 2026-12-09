@@ -10,7 +10,7 @@ ocupaban decenas de GB. Están en Google Drive, empaquetados, y se bajan cuando 
 **Si una carpeta que un documento nombra no existe en el disco, no está perdida: está acá.**
 
 ```
-ARCHIVO="$HOME/Library/CloudStorage/GoogleDrive-josecullen8@gmail.com/Mi unidad/proyectos/ITTM/content-audit-archivo"
+ARCHIVO="$(ls -d "$HOME"/Library/CloudStorage/GoogleDrive-*/"Mi unidad"/proyectos/ITTM | head -1)/content-audit-archivo"
 ```
 
 (En Drive: `Mi unidad / proyectos / ITTM / content-audit-archivo`. Se puede cambiar con la variable
